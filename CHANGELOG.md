@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [v2.0.0] - 2026-04-08
+
+### Summary
+Second version of the TaxEase API that upgrades the security model from a single form-login user to role-based HTTP Basic authentication.
+
+### Highlights
+
+- Replaced form login with HTTP Basic authentication.
+- Added separate in-memory users for `NORMAL` and `ADMIN` roles.
+- Restricted approve and reject endpoints to `ADMIN` users only.
+- Restricted `/api/tax/all` to `NORMAL` users.
+- Refreshed the README to present the project as a stronger security-focused REST showcase.
+
+### Notes
+
+This version improves the project’s learning value by introducing role-based authorization without changing the core tax-record workflow.
+
 ## [v1.0.0] - 2026-04-08
 
 ### Summary

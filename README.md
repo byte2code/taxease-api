@@ -1,18 +1,18 @@
 # TaxEase API
 
-Spring Boot REST API for managing tax filing records with MySQL persistence, form-login security, and layered controller-service-repository design.
+Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and role-based approval workflows.
 
 ## Overview
 
-This project demonstrates a compact Spring Boot API for tax-record management. It focuses on secure access to filing records, simple CRUD-style workflows, user-based record lookup, and approval-state updates in a beginner-friendly layered architecture.
+This project demonstrates a compact Spring Boot API for tax-record management. It focuses on secure access to filing records, CRUD-style workflows, user-based record lookup, and approval-state updates in a layered architecture. This version strengthens the project by introducing role-based access control with separate `NORMAL` and `ADMIN` users.
 
 ## Concepts and Features Covered
 
 - Spring Boot REST API setup
 - Spring Data JPA repository pattern
 - MySQL-backed persistence
-- Spring Security form-login configuration
-- In-memory authenticated user setup
+- Spring Security HTTP Basic authentication
+- In-memory authenticated users with role-based authorization
 - DTO-based record creation and update flow
 - `GET` endpoint for retrieving a tax record by ID
 - `GET` endpoint for listing all tax records
@@ -20,7 +20,7 @@ This project demonstrates a compact Spring Boot API for tax-record management. I
 - `PUT` endpoint for updating a tax record
 - `DELETE` endpoint for deleting a tax record
 - Derived query for retrieving tax records by username
-- Approval and rejection endpoints for filing status updates
+- Approval and rejection endpoints protected for admin-only access
 - Custom exception handling for missing records
 
 ## Tech Stack
@@ -64,9 +64,14 @@ TaxEase Template/
 2. Update the MySQL connection values in `src/main/resources/application.yml` if needed.
 3. Run `mvn test`.
 4. Run `mvn spring-boot:run`.
-5. Sign in with the configured in-memory user:
+5. Use HTTP Basic authentication with one of the configured users:
    Username: `john`
    Password: `john123`
+   Role: `NORMAL`
+
+   Username: `steve`
+   Password: `abc123`
+   Role: `ADMIN`
 6. Use the API under `http://localhost:8080/api/tax`.
 
 Available endpoints:
@@ -79,6 +84,12 @@ Available endpoints:
 - `GET /api/tax?userName={userName}`
 - `POST /api/tax/approve/{id}`
 - `POST /api/tax/reject/{id}`
+
+Access notes:
+
+- `NORMAL` users can access `/api/tax/all`
+- `ADMIN` users can access `/api/tax/approve/{id}` and `/api/tax/reject/{id}`
+- both roles can access the remaining `/api/tax/**` endpoints
 
 Example request body:
 
@@ -93,13 +104,13 @@ Example request body:
 
 ## Learning Highlights
 
-- Demonstrates how to secure a Spring Boot REST API with Spring Security form login
-- Shows DTO-to-entity conversion inside a service-layer workflow
-- Uses a derived query to fetch records by username
+- Demonstrates role-based endpoint protection with Spring Security
+- Shows how a single API can expose different actions to normal users and admins
+- Uses DTO-to-entity conversion inside a service-layer workflow
 - Includes explicit approval and rejection flows to model state changes on domain records
-- Connects a simple CRUD API to a MySQL-backed persistence layer
+- Connects a CRUD API to a MySQL-backed persistence layer with simple authorization rules
 
 ## GitHub Metadata
 
-- Suggested repository description: `Spring Boot REST API for managing tax filing records with MySQL persistence, Spring Security form login, and approval workflow endpoints.`
-- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `mysql`, `rest-api`, `tax-management`, `maven`, `learning-project`, `portfolio-project`
+- Suggested repository description: `Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and role-based approval workflow endpoints.`
+- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `mysql`, `rest-api`, `tax-management`, `basic-auth`, `maven`, `learning-project`, `portfolio-project`
