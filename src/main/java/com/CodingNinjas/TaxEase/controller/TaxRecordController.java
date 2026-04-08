@@ -6,6 +6,7 @@ import com.CodingNinjas.TaxEase.service.TaxRecordService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -35,6 +36,7 @@ public class TaxRecordController {
     // 2. API: GET "/api/tax/all": This api allows user to fetch all the list of tax Records from the database.
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/all")
+    @PreAuthorize("hasRole('NORMAL')")
     public List<TaxRecord> getALlTaxRecords(){
 	return taxRecordService.getAllRecords();
     }
@@ -43,6 +45,7 @@ public class TaxRecordController {
     // 3. API: POST "/api/tax": This api allows user to create a tax Record by sending TaxRecordDto as the @ResponseBody.
     @ResponseStatus(HttpStatus.OK)
     @PostMapping
+    @PreAuthorize("hasRole('NORMAL')")
     public void createTaxRecord(@RequestBody TaxRecordDto taxRecordDto){
 	taxRecordService.createTaxRecord(taxRecordDto);
     }
@@ -76,6 +79,7 @@ public class TaxRecordController {
     // 7. API: POST "/api/tax/approve/{id}": This api allows user to approve a tax Record by sending the record id as a pathVariable.
     @ResponseStatus(HttpStatus.OK)
     @PostMapping("/approve/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void approveTaxFiling(@PathVariable Long id){
 	    taxRecordService.approveTaxFiling(id);
     }
@@ -84,6 +88,7 @@ public class TaxRecordController {
     // 8. API: POST "/api/tax/reject/{id}": This api allows user to reject a tax Record by sending the record id as a pathVariable.
     @ResponseStatus(HttpStatus.OK)
     @PostMapping("/reject/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public void rejectTaxFiling(@PathVariable Long id){
 	    taxRecordService.rejectTaxFiling(id);
     }

@@ -1,10 +1,10 @@
 # TaxEase API
 
-Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and role-based approval workflows.
+Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and method-level role-based authorization.
 
 ## Overview
 
-This project demonstrates a compact Spring Boot API for tax-record management. It focuses on secure access to filing records, CRUD-style workflows, user-based record lookup, and approval-state updates in a layered architecture. This version strengthens the project by introducing role-based access control with separate `NORMAL` and `ADMIN` users.
+This project demonstrates a compact Spring Boot API for tax-record management. It focuses on secure access to filing records, CRUD-style workflows, user-based record lookup, and approval-state updates in a layered architecture. This version refines the security design by moving access control to method-level authorization with Spring Security annotations.
 
 ## Concepts and Features Covered
 
@@ -13,6 +13,8 @@ This project demonstrates a compact Spring Boot API for tax-record management. I
 - MySQL-backed persistence
 - Spring Security HTTP Basic authentication
 - In-memory authenticated users with role-based authorization
+- Method-level security using `@EnableMethodSecurity`
+- Endpoint protection using `@PreAuthorize`
 - DTO-based record creation and update flow
 - `GET` endpoint for retrieving a tax record by ID
 - `GET` endpoint for listing all tax records
@@ -87,9 +89,9 @@ Available endpoints:
 
 Access notes:
 
-- `NORMAL` users can access `/api/tax/all`
-- `ADMIN` users can access `/api/tax/approve/{id}` and `/api/tax/reject/{id}`
-- both roles can access the remaining `/api/tax/**` endpoints
+- `@PreAuthorize("hasRole('NORMAL')")` protects record listing and creation for normal users
+- `@PreAuthorize("hasRole('ADMIN')")` protects approve and reject actions for admins
+- method-level annotations now define access rules instead of URL matcher rules in the security config
 
 Example request body:
 
@@ -104,13 +106,13 @@ Example request body:
 
 ## Learning Highlights
 
-- Demonstrates role-based endpoint protection with Spring Security
-- Shows how a single API can expose different actions to normal users and admins
+- Demonstrates method-level authorization with Spring Security annotations
+- Shows how endpoint access rules can move from configuration into controller methods
 - Uses DTO-to-entity conversion inside a service-layer workflow
 - Includes explicit approval and rejection flows to model state changes on domain records
-- Connects a CRUD API to a MySQL-backed persistence layer with simple authorization rules
+- Connects a CRUD API to a MySQL-backed persistence layer with role-based protection
 
 ## GitHub Metadata
 
-- Suggested repository description: `Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and role-based approval workflow endpoints.`
-- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `mysql`, `rest-api`, `tax-management`, `basic-auth`, `maven`, `learning-project`, `portfolio-project`
+- Suggested repository description: `Spring Boot REST API for managing tax filing records with MySQL persistence, HTTP Basic security, and method-level role-based authorization.`
+- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `mysql`, `rest-api`, `tax-management`, `basic-auth`, `method-security`, `maven`, `learning-project`, `portfolio-project`

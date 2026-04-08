@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [v3.0.0] - 2026-04-08
+
+### Summary
+Third version of the TaxEase API that refactors role-based authorization to use method-level security annotations.
+
+### Highlights
+
+- Enabled method-level security with `@EnableMethodSecurity`.
+- Added `@PreAuthorize` annotations directly on controller methods.
+- Moved role checks for normal-user and admin-only endpoints out of URL matcher configuration.
+- Simplified the security filter chain to rely on authenticated requests plus method-level enforcement.
+- Refreshed the README to position the project as a stronger Spring Security authorization showcase.
+
+### Notes
+
+This version improves the project’s learning value by demonstrating a cleaner and more scalable authorization style without changing the core tax-record workflow.
+
 ## [v2.0.0] - 2026-04-08
 
 ### Summary

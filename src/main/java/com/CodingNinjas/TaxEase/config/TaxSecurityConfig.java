@@ -19,15 +19,16 @@ public class TaxSecurityConfig {
         http
             .csrf().disable()
             .authorizeHttpRequests(auth -> auth
-			// Only ADMIN can access these
-			.antMatchers("/api/tax/approve/**", "/api/tax/reject/**").hasRole("ADMIN")
-
-			// Only NORMAL users can access this
-			.antMatchers("/api/tax/all").hasRole("NORMAL")
-
-			// All other /api/tax/** can be accessed by both
-			.antMatchers("/api/tax/**").hasAnyRole("NORMAL", "ADMIN")
-
+			/*
+			 * // Only ADMIN can access these .antMatchers("/api/tax/approve/**",
+			 * "/api/tax/reject/**").hasRole("ADMIN")
+			 * 
+			 * // Only NORMAL users can access this
+			 * .antMatchers("/api/tax/all").hasRole("NORMAL")
+			 * 
+			 * // All other /api/tax/** can be accessed by both
+			 * .antMatchers("/api/tax/**").hasAnyRole("NORMAL", "ADMIN")
+			 */
 			// Any other request
 			.anyRequest().authenticated()
             )
