@@ -2,23 +2,35 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/tax_application?createDatabaseIfNotExist=true
     username: root
-    password: root
+    password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver
-
   jpa:
+    generate-ddl: true
     hibernate:
       ddl-auto: create-drop
-
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
   security:
     oauth2:
       client:
         registration:
           keycloak:
-            client-id: tax-ease
-            client-secret: YWpG3xvrtV5Ff9cHMQiAZzDLC9HluEsW
+            client-id: taxEaseApp
+            client-secret: VtWtc4F88kBJiPPP5rNhP1Z5I3VwSBcp
+            scope: openid+profile+email
+            authorization-grant-type: authorization_code
         provider:
           keycloak:
-            issuer-uri: https://lemur-14.cloud-iam.com/auth/realms/tax-ease2
+            issuer-uri: https://lemur-0.cloud-iam.com/auth/realms/tax-ease
 
 server:
-  port: 8080
+  port: 8082
+
+keycloak:
+  realm: tax-ease
+  auth-server-url: https://lemur-0.cloud-iam.com/auth
+  resource: taxEaseApp
+  public-client: true
+  bearer-only: true

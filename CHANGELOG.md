@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [v4.1.0] - 2026-04-25
+
+### Summary
+Fourth-line TaxEase refresh that keeps the tax-record workflow intact while updating the published template to the latest `taxEaseItemp2` source snapshot.
+
+### Highlights
+
+- Kept the Spring Boot 3.3 and Java 17 baseline.
+- Preserved the user-linked tax filing flow and admin approval workflow.
+- Continued the OAuth2/Keycloak security configuration and Thymeleaf login page.
+- Refreshed the tracked project tree from the new template snapshot.
+- Rebuilt the README and changelog for the published repository.
+
+### Notes
+
+This release is a maintenance-style update of the same TaxEase API line, so the main change is the refreshed template snapshot rather than new business behavior.
+
 ## [v4.0.0] - 2026-04-25
 
 ### Summary
@@ -69,4 +86,3 @@ Initial publication of the TaxEase API as a clean, portfolio-ready Spring Boot R
 ### Notes
 
 This version establishes the project as a compact learning showcase for secure Spring Boot REST APIs backed by MySQL and JPA.
-

@@ -4,7 +4,7 @@ Spring Boot REST API for managing tax filing records with MySQL persistence, use
 
 ## Overview
 
-This project demonstrates a compact Spring Boot API for tax-record management. It supports user signup, user lookup/update flows, tax-record CRUD operations, and admin approval or rejection of filings. This version upgrades the application to Spring Boot 3 and introduces an OAuth2 login flow backed by Keycloak configuration, with a custom Thymeleaf login page.
+This release keeps the TaxEase tax-record workflow intact while refreshing the application configuration and security wiring. It still supports user signup, user lookup and update flows, tax-record CRUD operations, and admin approval or rejection of filings.
 
 ## Concepts and Features Covered
 
@@ -46,7 +46,7 @@ TaxEase Template/
 ├── mvnw.cmd
 └── src/
     └── main/
-        ├── java/com/codingNinjas/taxEase/
+        ├── java/com/CodingNinjas/TaxEase/
         │   ├── config/
         │   ├── controller/
         │   ├── dto/
@@ -67,8 +67,8 @@ TaxEase Template/
 2. Update MySQL and Keycloak values in `src/main/resources/application.yml` if needed.
 3. Run `mvn test`.
 4. Run `mvn spring-boot:run`.
-5. Open `http://localhost:8080/login` for the custom login page.
-6. Use the API under `http://localhost:8080`.
+5. Open `http://localhost:8082/login` for the custom login page.
+6. Use the API under `http://localhost:8082`.
 
 Available user endpoints:
 
@@ -120,4 +120,3 @@ Example tax record request body:
 
 - Suggested repository description: `Spring Boot REST API for tax filing management with MySQL persistence, user-linked filings, Thymeleaf login, and OAuth2 Keycloak security configuration.`
 - Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `oauth2`, `keycloak`, `thymeleaf`, `mysql`, `rest-api`, `tax-management`, `maven`, `learning-project`, `portfolio-project`
-
