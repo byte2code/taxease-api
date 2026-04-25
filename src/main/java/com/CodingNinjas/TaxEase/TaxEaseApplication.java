@@ -1,11 +1,9 @@
-package com.CodingNinjas.TaxEase;
+package com.codingNinjas.taxEase;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
 @SpringBootApplication
-@EnableMethodSecurity  // Enables method-level security
 public class TaxEaseApplication {
 
 	public static void main(String[] args) {

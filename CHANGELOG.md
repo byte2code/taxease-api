@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [v4.0.0] - 2026-04-25
+
+### Summary
+Fourth version of the TaxEase API that upgrades the project to Spring Boot 3, adds user-linked tax filings, and introduces OAuth2/Keycloak login configuration with a custom Thymeleaf login page.
+
+### Highlights
+
+- Upgraded the project to Spring Boot 3.3.
+- Added `User` and `Role` models with user signup, lookup, update, and admin listing endpoints.
+- Linked tax records to users through a many-to-one relationship.
+- Added OAuth2 client, resource-server, and Keycloak issuer configuration.
+- Added a custom `/login` page using Thymeleaf.
+- Updated method-level authorization checks to support role and authority based access.
+
+### Notes
+
+This version broadens TaxEase from a secured tax-record API into a user-linked tax filing application with OAuth2 login support.
+
 ## [v3.0.0] - 2026-04-08
 
 ### Summary
@@ -51,3 +69,4 @@ Initial publication of the TaxEase API as a clean, portfolio-ready Spring Boot R
 ### Notes
 
 This version establishes the project as a compact learning showcase for secure Spring Boot REST APIs backed by MySQL and JPA.
+
