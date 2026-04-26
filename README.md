@@ -1,10 +1,10 @@
 # TaxEase API
 
-Spring Boot REST API for managing tax filing records with MySQL persistence, user-linked filings, Thymeleaf login, and OAuth2/Keycloak security configuration.
+Spring Boot REST API for managing tax filing records with MySQL persistence, user-linked filings, Thymeleaf login, and OAuth2 security configuration.
 
 ## Overview
 
-This release keeps the TaxEase tax-record workflow intact while refreshing the application configuration and security wiring. It still supports user signup, user lookup and update flows, tax-record CRUD operations, and admin approval or rejection of filings.
+This release keeps the TaxEase tax-record workflow intact and adds a broader OAuth2 login setup. In addition to the existing Keycloak-backed configuration, the template now includes Google OAuth2 registration wiring for login experimentation and demos.
 
 ## Concepts and Features Covered
 
@@ -13,6 +13,7 @@ This release keeps the TaxEase tax-record workflow intact while refreshing the a
 - MySQL-backed persistence
 - Spring Security with OAuth2 client configuration
 - Keycloak issuer-based JWT decoder setup
+- Google OAuth2 client registration
 - Custom Thymeleaf login page
 - Method-level authorization with `@PreAuthorize`
 - User signup, lookup, update, and admin user listing
@@ -64,7 +65,7 @@ TaxEase Template/
 ## How to Run
 
 1. Open a terminal in the project root.
-2. Update MySQL and Keycloak values in `src/main/resources/application.yml` if needed.
+2. Update MySQL, Keycloak, and Google client values in `src/main/resources/application.yml` if needed.
 3. Run `mvn test`.
 4. Run `mvn spring-boot:run`.
 5. Open `http://localhost:8082/login` for the custom login page.
@@ -93,6 +94,7 @@ Access notes:
 - `NORMAL` users can read, create, update, and delete tax records.
 - `ADMIN` users can list all users and approve or reject tax filings.
 - OAuth2 login is configured for Keycloak through `spring.security.oauth2.client`.
+- Google login can be enabled by supplying the placeholder client credentials in `application.yml`.
 
 Example user signup request body:
 
@@ -118,5 +120,5 @@ Example tax record request body:
 
 ## GitHub Metadata
 
-- Suggested repository description: `Spring Boot REST API for tax filing management with MySQL persistence, user-linked filings, Thymeleaf login, and OAuth2 Keycloak security configuration.`
-- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `oauth2`, `keycloak`, `thymeleaf`, `mysql`, `rest-api`, `tax-management`, `maven`, `learning-project`, `portfolio-project`
+- Suggested repository description: `Spring Boot REST API for tax filing management with MySQL persistence, user-linked filings, Thymeleaf login, and OAuth2 security configuration.`
+- Suggested topics: `java`, `java-17`, `spring-boot`, `spring-security`, `spring-data-jpa`, `oauth2`, `keycloak`, `google-login`, `thymeleaf`, `mysql`, `rest-api`, `tax-management`, `maven`, `learning-project`, `portfolio-project`

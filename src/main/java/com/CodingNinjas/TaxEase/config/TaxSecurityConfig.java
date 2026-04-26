@@ -17,12 +17,16 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
+import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
 import org.springframework.security.oauth2.core.user.OAuth2UserAuthority;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtDecoders;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
+import com.codingNinjas.taxEase.model.Role;
+import com.codingNinjas.taxEase.model.User;
+import com.codingNinjas.taxEase.repository.UserRepository;
 import com.nimbusds.jose.shaded.gson.internal.LinkedTreeMap;
 
 @Configuration
@@ -32,6 +36,13 @@ public class TaxSecurityConfig {
 
     @Value("${spring.security.oauth2.client.provider.keycloak.issuer-uri}")
     private String issuerUri;
+    
+    private final UserRepository userRepository;
+
+    public TaxSecurityConfig(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -67,30 +78,61 @@ public class TaxSecurityConfig {
 
     @Bean
     public GrantedAuthoritiesMapper userAuthoritiesMapper() {
-	return (authorities) -> {
-	    Set<GrantedAuthority> mappedAuthorities = new HashSet<>();
 
-	    authorities.forEach(authority -> {
-		if (OAuth2UserAuthority.class.isInstance(authority)) {
+        return authorities -> {
 
-		    OAuth2UserAuthority oAuth2UserAuthority = (OAuth2UserAuthority) authority;
-		    Map<String, Object> userAttributesMap = oAuth2UserAuthority.getAttributes();
+            Set<GrantedAuthority> mappedAuthorities = new HashSet<>();
 
-		    if (userAttributesMap.containsKey("realm_access")) {
-			Map<String, Object> realmAccessMap = (Map<String, Object>) userAttributesMap
-				.get("realm_access");
-			if (realmAccessMap.containsKey("roles")) {
-			    List<String> roles = (List<String>) realmAccessMap.get("roles");
-			    mappedAuthorities.addAll(
-				    roles.stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
-					    .collect(Collectors.toSet()));
-			}
-		    }
-		}
-	    });
-	    return mappedAuthorities;
-	};
+            authorities.forEach(authority -> {
+
+                // Keycloak login
+                if (authority instanceof OAuth2UserAuthority) {
+
+                    OAuth2UserAuthority oauth2Auth = (OAuth2UserAuthority) authority;
+                    Map<String, Object> attributes = oauth2Auth.getAttributes();
+
+                    if (attributes.containsKey("realm_access")) {
+                        Map<String, Object> realmAccess =
+                                (Map<String, Object>) attributes.get("realm_access");
+
+                        if (realmAccess.containsKey("roles")) {
+                            List<String> roles =
+                                    (List<String>) realmAccess.get("roles");
+
+                            roles.forEach(role ->
+                                    mappedAuthorities.add(
+                                            new SimpleGrantedAuthority("ROLE_" + role.toUpperCase())
+                                    )
+                            );
+                        }
+                    }
+                }
+
+                // Google login
+                if (authority instanceof OidcUserAuthority) {
+
+                    OidcUserAuthority oidcAuth = (OidcUserAuthority) authority;
+                    String email = oidcAuth.getIdToken().getEmail();
+
+                    User user = userRepository.findByEmail(email)
+                            .orElseThrow(() ->
+                                    new RuntimeException("User not found with email: " + email)
+                            );
+
+                    Set<Role> roles = user.getRoles();
+
+                    roles.forEach(role ->
+                            mappedAuthorities.add(
+                                    new SimpleGrantedAuthority(role.getRoleName())
+                            )
+                    );
+                }
+            });
+
+            return mappedAuthorities;
+        };
     }
+
 
     @Bean
     public JwtDecoder jwtDecoder() {

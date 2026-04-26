@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [v6.0.0] - 2026-04-26
+
+### Summary
+Major TaxEase refresh that keeps the tax-record workflow intact while adding Google OAuth2 client registration alongside the existing Keycloak security configuration.
+
+### Highlights
+
+- Kept the Spring Boot 3.3 and Java 17 baseline.
+- Preserved the user-linked tax filing flow and admin approval workflow.
+- Continued the OAuth2/Keycloak security configuration and Thymeleaf login page.
+- Added Google OAuth2 registration wiring in `application.yml`.
+- Refreshed the tracked project tree from the new template snapshot.
+- Rebuilt the README and changelog for the published repository.
+
+### Notes
+
+This release is focused on expanding the login surface area for demos and experimentation rather than changing the core tax-record business flow.
+
 ## [v4.1.0] - 2026-04-25
 
 ### Summary
